@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSY1034 - Excel Data Manipulation Lab (Beginner)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.7;
+    color: #333;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 25px;
+    background: #f5f6fa;
+  }
+  .header {
+    background: #1e3799;
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 25px;
+  }
+  .header h1 { margin: 0; font-size: 24px; }
+  .header h2 { margin: 8px 0 0; font-weight: 400; font-size: 16px; }
+  .badge {
+    display: inline-block;
+    background: #e74c3c;
+    color: white;
+    padding: 4px 14px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+  .section {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .section h3 {
+    color: #1e3799;
+    border-bottom: 2px solid #4a69bd;
+    padding-bottom: 8px;
+    margin-top: 0;
+    font-size: 18px;
+  }
+  .hour-box {
+    background: #dff9fb;
+    border-left: 5px solid #22a6b3;
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .hour-box h4 { margin: 0 0 6px; color: #1e3799; font-size: 16px; }
+  .hour-box p { margin: 0; font-size: 14px; }
+  .step {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin: 12px 0;
+  }
+  .step-num {
+    display: inline-block;
+    background: #1e3799;
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 26px;
+    font-weight: bold;
+    font-size: 13px;
+    margin-right: 10px;
+  }
+  .step-title {
+    font-weight: 700;
+    color: #1e3799;
+    font-size: 15px;
+  }
+  .step-body {
+    margin-top: 8px;
+    margin-left: 36px;
+    font-size: 14px;
+  }
+  .click {
+    background: #fff3cd;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    color: #856404;
+    font-size: 13px;
+  }
+  .type {
+    background: #d1ecf1;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'Consolas', monospace;
+    font-size: 13px;
+    color: #0c5460;
+  }
+  .formula-box {
+    background: #2c3e50;
+    color: #ecf0f1;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-family: 'Consolas', monospace;
+    font-size: 13px;
+    margin: 10px 0;
+    overflow-x: auto;
+  }
+  .note {
+    background: #e8f5e9;
+    border-left: 4px solid #4caf50;
+    padding: 10px 14px;
+    margin: 10px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+  }
+  .warning {
+    background: #fff3e0;
+    border-left: 4px solid #ff9800;
+    padding: 10px 14px;
+    margin: 10px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 13px;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+    text-align: left;
+  }
+  th {
+    background: #4a69bd;
+    color: white;
+  }
+  tr:nth-child(even) { background: #f8f9fa; }
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+  }
+  .checklist li {
+    padding: 6px 0 6px 28px;
+    position: relative;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+  }
+  .checklist li:before {
+    content: "☐";
+    position: absolute;
+    left: 0;
+    color: #1e3799;
+    font-size: 16px;
+  }
+  .rubric th { background: #1e3799; }
+  .rubric td { text-align: center; font-size: 12px; }
+  .rubric td:first-child { text-align: left; font-weight: 600; }
+  .footer {
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 12px;
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+  }
+  .sql-map {
+    background: #fce4ec;
+    border: 1px dashed #e91e63;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-size: 13px;
+  }
+  .sql-map strong { color: #c2185b; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>INSY1034 — Task Performance</h1>
+  <h2>Data Manipulation Using Microsoft Excel<br><span style="font-size:14px;opacity:0.9;">A Beginner's Guide (No Coding Required)</span></h2>
+  <div class="badge">3-HOUR COMPUTER LAB</div>
+</div>
+
+<div class="section">
+  <h3>📋 What You Will Do</h3>
+  <p>This lab teaches you how to do database operations (<strong>Insert, Update, Select, Delete</strong>) using <strong>Microsoft Excel</strong>. You will type data into tables, change numbers, find specific records, and remove data — just like in SQL, but using Excel buttons and simple formulas.</p>
+  <div class="note">
+    <strong>Software Needed:</strong> Microsoft Excel (any version: 2010, 2013, 2016, 2019, 2021, or 365). All steps use basic features that work in every version.
+  </div>
+</div>
+
+<div class="section">
+  <h3>🎯 Learning Objectives</h3>
+  <ul>
+    <li>Type data into an Excel table (like SQL <code>INSERT</code>)</li>
+    <li>Edit and calculate new values (like SQL <code>UPDATE</code>)</li>
+    <li>Find records that match a condition (like SQL <code>SELECT WHERE</code>)</li>
+    <li>Remove a record from a table (like SQL <code>DELETE</code>)</li>
+    <li>Connect two tables together (like SQL <code>JOIN</code>)</li>
+  </ul>
+</div>
+
+<!-- ==================== HOUR 1 ==================== -->
+<div class="section">
+  <h3>⏱️ HOUR 1: Create Your Tables and Add Data</h3>
+
+  <div class="hour-box">
+    <h4>Goal:</h4>
+    <p>Create three Excel tables and fill them with data. This is the same as running <code>INSERT INTO</code> commands in SQL.</p>
+  </div>
+
+  <div class="sql-map">
+    <strong>SQL → Excel:</strong> <code>INSERT INTO table VALUES (...)</code> = Type data directly into Excel cells
+  </div>
+
+  <div class="step">
+    <span class="step-num">1</span>
+    <span class="step-title">Open Excel and Create a New Workbook</span>
+    <div class="step-body">
+      <span class="click">Click</span> <strong>File → New → Blank workbook</strong>.<br>
+      <span class="click">Click</span> <strong>File → Save As</strong>. Save as: <span class="type">IT1924_YourName.xlsx</span>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">2</span>
+    <span class="step-title">Create the Customers Table</span>
+    <div class="step-body">
+      You are on <strong>Sheet1</strong>. Right-click the sheet tab at the bottom and choose <span class="click">Rename</span>. Type: <span class="type">Customers</span><br><br>
+
+      In <strong>cell A1</strong>, type: <span class="type">CustomerID</span><br>
+      In <strong>cell B1</strong>, type: <span class="type">LastName</span><br>
+      In <strong>cell C1</strong>, type: <span class="type">FirstName</span><br>
+      In <strong>cell D1</strong>, type: <span class="type">ContactNum</span><br>
+      In <strong>cell E1</strong>, type: <span class="type">CityAddress</span><br><br>
+
+      These are your <strong>column headers</strong> (like database field names).<br><br>
+
+      Now type <strong>5 rows</strong> of your classmates' data. Use their real Student ID for the CustomerID.<br>
+      Example:
+      <table>
+        <tr><th>CustomerID</th><th>LastName</th><th>FirstName</th><th>ContactNum</th><th>CityAddress</th></tr>
+        <tr><td>STI2024001</td><td>Santos</td><td>Maria</td><td>0917-123-4567</td><td>Pasig, MM</td></tr>
+        <tr><td>STI2024002</td><td>Reyes</td><td>Juan</td><td>0918-234-5678</td><td>Makati, MM</td></tr>
+        <tr><td>STI2024003</td><td>Cruz</td><td>Anna</td><td>0919-345-6789</td><td>Pasay, MM</td></tr>
+        <tr><td>STI2024004</td><td>Garcia</td><td>Mark</td><td>0920-456-7890</td><td>Pasig, MM</td></tr>
+        <tr><td>STI2024005</td><td>Lim</td><td>Sarah</td><td>0921-567-8901</td><td>Makati, MM</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">3</span>
+    <span class="step-title">Format as an Excel Table</span>
+    <div class="step-body">
+      Select all your data including headers (A1 to E6).<br>
+      <span class="click">Click</span> <strong>Insert → Table</strong> (or press <span class="click">Ctrl + T</span>).<br>
+      Make sure <strong>"My table has headers"</strong> is checked. <span class="click">Click OK</span>.<br><br>
+      Your data now has blue headers and filter arrows. This is your <strong>database table</strong>.
+      <div class="note">
+        <strong>Why?</strong> Excel Tables automatically add colors, allow filtering, and make formulas easier to read.
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">4</span>
+    <span class="step-title">Create the Vendors Table</span>
+    <div class="step-body">
+      <span class="click">Click</span> the <strong>+</strong> button next to the sheet tabs to add a new sheet.<br>
+      Right-click the new sheet → <span class="click">Rename</span> → Type: <span class="type">Vendors</span><br><br>
+
+      Type these headers in row 1:<br>
+      A1: <span class="type">VendorID</span> | B1: <span class="type">Name</span> | C1: <span class="type">ContactNum</span> | D1: <span class="type">CityAddress</span><br><br>
+
+      Type this data in rows 2–4:
+      <table>
+        <tr><td>V00001</td><td>Universal Robina Corporation</td><td>8633-7631</td><td>Pasig, MM</td></tr>
+        <tr><td>V00002</td><td>Liwayway Marketing Corporation</td><td>8844-8441</td><td>Pasay, MM</td></tr>
+        <tr><td>V00003</td><td>Monde Nissin</td><td>7759-7500</td><td>Makati, MM</td></tr>
+      </table>
+
+      Select A1:D4 → <span class="click">Ctrl + T</span> → <span class="click">OK</span> to make it a table.
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">5</span>
+    <span class="step-title">Create the Products Table</span>
+    <div class="step-body">
+      Add another new sheet. Rename it to: <span class="type">Products</span><br><br>
+
+      Type these headers in row 1:<br>
+      A1: <span class="type">ProductID</span> | B1: <span class="type">Description</span> | C1: <span class="type">Quantity</span> | D1: <span class="type">VendorID</span><br><br>
+
+      Type this data in rows 2–5:
+      <table>
+        <tr><td>P000101</td><td>Jack 'n Jill Piattos</td><td>1000</td><td>V00001</td></tr>
+        <tr><td>P000102</td><td>Jack 'n Jill Nova</td><td>1000</td><td>V00001</td></tr>
+        <tr><td>P001005</td><td>Oishi Prawn Crackers</td><td>700</td><td>V00002</td></tr>
+        <tr><td>P030007</td><td>Nissin Eggnog Cookies</td><td>850</td><td>V00003</td></tr>
+      </table>
+
+      Select A1:D5 → <span class="click">Ctrl + T</span> → <span class="click">OK</span>.
+      <div class="note">
+        <strong>Tip:</strong> If Excel changes your ProductID to a number (like 101 instead of P000101), select the column, right-click → <strong>Format Cells → Text</strong>, then retype the values.
+      </div>
+    </div>
+  </div>
+
+  <h4 style="color:#1e3799;margin-top:20px;">✅ Hour 1 Checklist</h4>
+  <ul class="checklist">
+    <li>Workbook saved as IT1924_YourName.xlsx</li>
+    <li>Customers sheet with 5 records (formatted as table)</li>
+    <li>Vendors sheet with 3 records (formatted as table)</li>
+    <li>Products sheet with 4 records (formatted as table)</li>
+  </ul>
+</div>
+
+<!-- ==================== HOUR 2 ==================== -->
+<div class="section">
+  <h3>⏱️ HOUR 2: Change Data and Find Records</h3>
+
+  <div class="hour-box">
+    <h4>Goal:</h4>
+    <p>Learn how to change existing data (UPDATE) and find specific records (SELECT WHERE).</p>
+  </div>
+
+  <div class="sql-map">
+    <strong>SQL → Excel:</strong> <code>UPDATE</code> = Edit the cell directly. <code>SELECT WHERE</code> = Use the Filter button.
+  </div>
+
+  <h4 style="color:#22a6b3;">Part A: UPDATE — Change Existing Data</h4>
+
+  <div class="step">
+    <span class="step-num">1</span>
+    <span class="step-title">Add 274 pieces to Jack 'n Jill Nova</span>
+    <div class="step-body">
+      Go to the <strong>Products</strong> sheet.<br>
+      Find the row for <strong>Jack 'n Jill Nova</strong>. Click the Quantity cell (C3).<br>
+      The current value is <strong>1000</strong>. Change it to: <span class="type">1274</span><br>
+      (Because 1000 + 274 = 1274)<br><br>
+
+      <strong>Document your change:</strong> In cell <strong>F1</strong>, type: <span class="type">ChangeLog</span><br>
+      In <strong>F2</strong>, type: <span class="type">Added 274 to Nova. Old: 1000, New: 1274</span>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">2</span>
+    <span class="step-title">Deduct 42 pieces from Jack 'n Jill Piattos</span>
+    <div class="step-body">
+      Find the <strong>Jack 'n Jill Piattos</strong> row. Click the Quantity cell (C2).<br>
+      Change <strong>1000</strong> to: <span class="type">958</span><br>
+      (Because 1000 - 42 = 958)<br><br>
+
+      In <strong>F3</strong>, type: <span class="type">Deducted 42 from Piattos. Old: 1000, New: 958</span>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">3</span>
+    <span class="step-title">Bulk Update Using Find & Replace</span>
+    <div class="step-body">
+      Imagine all addresses in <strong>Pasig, MM</strong> need to change to <strong>Pasig City, NCR</strong>.<br><br>
+
+      <span class="click">Press Ctrl + H</span> (or go to <strong>Home → Find & Select → Replace</strong>).<br>
+      In <strong>Find what:</strong> type: <span class="type">Pasig, MM</span><br>
+      In <strong>Replace with:</strong> type: <span class="type">Pasig City, NCR</span><br>
+      <span class="click">Click Replace All</span>.<br><br>
+
+      Check the Customers and Vendors sheets. All "Pasig, MM" should now say "Pasig City, NCR".
+      <div class="note">
+        <strong>This is like:</strong> <code>UPDATE table SET CityAddress = 'Pasig City, NCR' WHERE CityAddress = 'Pasig, MM'</code>
+      </div>
+    </div>
+  </div>
+
+  <h4 style="color:#22a6b3;margin-top:25px;">Part B: SELECT WHERE — Find Records by Condition</h4>
+
+  <div class="step">
+    <span class="step-num">4</span>
+    <span class="step-title">Find Products with Quantity Less Than 1000</span>
+    <div class="step-body">
+      Go to the <strong>Products</strong> sheet.<br>
+      <span class="click">Click</span> the <strong>filter arrow</strong> in the <strong>Quantity</strong> column header (the small down arrow in C1).<br>
+      <span class="click">Hover over Number Filters → Click Less Than</span>.<br>
+      Type: <span class="type">1000</span> → <span class="click">Click OK</span>.<br><br>
+
+      Only products with quantity less than 1000 will show. You should see:<br>
+      • Oishi Prawn Crackers — 700<br>
+      • Nissin Eggnog Cookies — 850<br><br>
+
+      <span class="click">Click the filter arrow again → Clear Filter</span> to show all rows again.
+      <div class="note">
+        <strong>This is like:</strong> <code>SELECT * FROM Products WHERE Quantity < 1000</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">5</span>
+    <span class="step-title">Show Only Vendor V00001 Products</span>
+    <div class="step-body">
+      <span class="click">Click</span> the filter arrow in the <strong>VendorID</strong> column.<br>
+      Uncheck <strong>(Select All)</strong>, then check only <strong>V00001</strong>.<br>
+      <span class="click">Click OK</span>.<br><br>
+
+      Only Universal Robina products show. You should see Piattos and Nova.<br>
+      <span class="click">Clear the filter</span> when done.
+      <div class="note">
+        <strong>This is like:</strong> <code>SELECT * FROM Products WHERE VendorID = 'V00001'</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">6</span>
+    <span class="step-title">Highlight Low Stock with Conditional Formatting</span>
+    <div class="step-body">
+      Select the <strong>Quantity</strong> column cells (C2:C5).<br>
+      <span class="click">Click Home → Conditional Formatting → Highlight Cells Rules → Less Than</span>.<br>
+      Type: <span class="type">1000</span><br>
+      Choose <strong>Light Red Fill with Dark Red Text</strong>.<br>
+      <span class="click">Click OK</span>.<br><br>
+
+      The cells with 700 and 850 will turn red automatically. This helps you see low stock at a glance.
+      <div class="note">
+        <strong>This is like:</strong> Visually marking all <code>SELECT * FROM Products WHERE Quantity < 1000</code> results.
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">7</span>
+    <span class="step-title">Create a Summary Report on a New Sheet</span>
+    <div class="step-body">
+      Add a new sheet. Rename it to: <span class="type">Reports</span><br><br>
+
+      In <strong>A1</strong>, type: <span class="type">Low Stock Report</span><br>
+      In <strong>A3</strong>, type: <span class="type">Product</span> | In <strong>B3</strong>, type: <span class="type">Quantity</span> | In <strong>C3</strong>, type: <span class="type">VendorID</span><br><br>
+
+      Manually copy the two products with quantity < 1000 into this report:<br>
+      A4: <span class="type">Oishi Prawn Crackers</span> | B4: <span class="type">700</span> | C4: <span class="type">V00002</span><br>
+      A5: <span class="type">Nissin Eggnog Cookies</span> | B5: <span class="type">850</span> | C5: <span class="type">V00003</span><br><br>
+
+      <em>In real databases, this report is generated automatically. Here you are creating it manually to understand the concept.</em>
+    </div>
+  </div>
+
+  <h4 style="color:#1e3799;margin-top:20px;">✅ Hour 2 Checklist</h4>
+  <ul class="checklist">
+    <li>Nova quantity changed to 1274</li>
+    <li>Piattos quantity changed to 958</li>
+    <li>ChangeLog column created with 2 entries</li>
+    <li>Find & Replace used to update Pasig addresses</li>
+    <li>Filter used to show Quantity < 1000</li>
+    <li>Filter used to show only Vendor V00001</li>
+    <li>Conditional formatting applied to Quantity column</li>
+    <li>Reports sheet created with low stock items</li>
+  </ul>
+</div>
+
+<!-- ==================== HOUR 3 ==================== -->
+<div class="section">
+  <h3>⏱️ HOUR 3: Connect Tables and Delete Records</h3>
+
+  <div class="hour-box">
+    <h4>Goal:</h4>
+    <p>Connect the Products table to the Vendors table (JOIN) and learn how to remove a record (DELETE).</p>
+  </div>
+
+  <div class="sql-map">
+    <strong>SQL → Excel:</strong> <code>JOIN</code> = VLOOKUP formula. <code>DELETE</code> = Delete the row or hide it.
+  </div>
+
+  <h4 style="color:#22a6b3;">Part C: JOIN — Connect Two Tables</h4>
+
+  <div class="step">
+    <span class="step-num">1</span>
+    <span class="step-title">Add a Vendor Name Column to Products</span>
+    <div class="step-body">
+      Go to the <strong>Products</strong> sheet.<br>
+      Click <strong>cell E1</strong> (next to VendorID). Type: <span class="type">VendorName</span><br><br>
+
+      Click <strong>cell E2</strong>. Type this formula exactly:
+      <div class="formula-box">=VLOOKUP(D2,Vendors!$A$2:$B$4,2,FALSE)</div>
+
+      <span class="click">Press Enter</span>. The cell should show: <strong>Universal Robina Corporation</strong><br><br>
+
+      Click cell E2 again. Move your mouse to the <strong>small square</strong> at the bottom-right corner of the cell (called the <strong>fill handle</strong>). When the cursor becomes a black cross, <span class="click">double-click</span> or <span class="click">drag down</span> to E5.<br><br>
+
+      All rows should now show the correct vendor name:
+      <table>
+        <tr><th>Product</th><th>VendorName</th></tr>
+        <tr><td>Jack 'n Jill Piattos</td><td>Universal Robina Corporation</td></tr>
+        <tr><td>Jack 'n Jill Nova</td><td>Universal Robina Corporation</td></tr>
+        <tr><td>Oishi Prawn Crackers</td><td>Liwayway Marketing Corporation</td></tr>
+        <tr><td>Nissin Eggnog Cookies</td><td>Monde Nissin</td></tr>
+      </table>
+
+      <div class="note">
+        <strong>This is like:</strong> <code>SELECT Products.Description, Vendors.Name FROM Products JOIN Vendors ON Products.VendorID = Vendors.VendorID</code>
+      </div>
+      <div class="warning">
+        <strong>Important:</strong> The <code>$</code> signs in the formula keep the table range fixed when you copy the formula down. Do not remove them.
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">2</span>
+    <span class="step-title">Create a Vendor Summary with PivotTable</span>
+    <div class="step-body">
+      Select your Products table (A1:E5).<br>
+      <span class="click">Click Insert → PivotTable</span>.<br>
+      Choose <strong>New Worksheet</strong> → <span class="click">Click OK</span>.<br><br>
+
+      A new sheet appears with a PivotTable field list on the right.<br>
+      <span class="click">Drag "VendorID"</span> to the <strong>Rows</strong> area.<br>
+      <span class="click">Drag "Quantity"</span> to the <strong>Values</strong> area.<br><br>
+
+      You should see:
+      <table>
+        <tr><th>Row Labels</th><th>Sum of Quantity</th></tr>
+        <tr><td>V00001</td><td>2232</td></tr>
+        <tr><td>V00002</td><td>700</td></tr>
+        <tr><td>V00003</td><td>850</td></tr>
+        <tr><td><strong>Grand Total</strong></td><td><strong>3782</strong></td></tr>
+      </table>
+
+      Right-click the new sheet tab → <span class="click">Rename</span> → <span class="type">VendorSummary</span>
+      <div class="note">
+        <strong>This is like:</strong> <code>SELECT VendorID, SUM(Quantity) FROM Products GROUP BY VendorID</code>
+      </div>
+    </div>
+  </div>
+
+  <h4 style="color:#22a6b3;margin-top:25px;">Part D: DELETE — Remove a Record</h4>
+
+  <div class="step">
+    <span class="step-num">3</span>
+    <span class="step-title">Delete One Customer Record</span>
+    <div class="step-body">
+      Go to the <strong>Customers</strong> sheet.<br>
+      Choose one customer to delete (for example, the first one: STI2024001).<br><br>
+
+      <strong>Method A — Direct Delete:</strong><br>
+      Right-click the <strong>row number</strong> on the left side (for example, row 2).<br>
+      <span class="click">Click Delete</span>. The entire row is removed.<br><br>
+
+      <strong>Method B — Soft Delete (Recommended):</strong><br>
+      Instead of deleting, add a <strong>Status</strong> column.<br>
+      Click <strong>F1</strong> → Type: <span class="type">Status</span><br>
+      For the customer you want to "delete", type <span class="type">Inactive</span> in their Status cell.<br>
+      For all others, type <span class="type">Active</span>.<br><br>
+
+      Then use the filter arrow on the Status column to show only <strong>Active</strong> customers. The "deleted" one is hidden but still in the file.
+      <div class="note">
+        <strong>Method B is safer.</strong> In real companies, they rarely permanently delete data. They mark it as "Inactive" or "Deleted" instead.
+      </div>
+    </div>
+  </div>
+
+  <h4 style="color:#22a6b3;margin-top:25px;">Part E: Final Dashboard</h4>
+
+  <div class="step">
+    <span class="step-num">4</span>
+    <span class="step-title">Create a Dashboard Sheet</span>
+    <div class="step-body">
+      Add a new sheet. Rename it to: <span class="type">Dashboard</span><br><br>
+
+      Type these labels and formulas:<br><br>
+
+      <strong>A1:</strong> <span class="type">DASHBOARD</span> (make it big and bold)<br><br>
+
+      <strong>A3:</strong> <span class="type">Total Products:</span><br>
+      <strong>B3:</strong> <span class="type">=COUNTA(Products!A2:A5)</span><br><br>
+
+      <strong>A4:</strong> <span class="type">Total Quantity in Stock:</span><br>
+      <strong>B4:</strong> <span class="type">=SUM(Products!C2:C5)</span><br><br>
+
+      <strong>A5:</strong> <span class="type">Low Stock Items (&lt;1000):</span><br>
+      <strong>B5:</strong> <span class="type">=COUNTIF(Products!C2:C5,"<1000")</span><br><br>
+
+      <strong>A6:</strong> <span class="type">Total Vendors:</span><br>
+      <strong>B6:</strong> <span class="type">=COUNTA(Vendors!A2:A4)</span><br><br>
+
+      <strong>A8:</strong> <span class="type">Low Stock Products:</span><br>
+      <strong>A9:</strong> <span class="type">Oishi Prawn Crackers</span><br>
+      <strong>A10:</strong> <span class="type">Nissin Eggnog Cookies</span><br><br>
+
+      Format the numbers in column B to look nice (Home → Number Format).<br>
+      Add some color to make it look professional.
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">5</span>
+    <span class="step-title">Save and Prepare for Submission</span>
+    <div class="step-body">
+      <span class="click">Press Ctrl + S</span> to save your file.<br><br>
+
+      Your workbook should have these sheets:<br>
+      1. <strong>Customers</strong> — 4 or 5 customer records<br>
+      2. <strong>Vendors</strong> — 3 vendor records<br>
+      3. <strong>Products</strong> — 4 product records with VendorName column<br>
+      4. <strong>Reports</strong> — Low stock report<br>
+      5. <strong>VendorSummary</strong> — PivotTable<br>
+      6. <strong>Dashboard</strong> — Summary statistics<br><br>
+
+      <span class="click">Click File → Save As</span> and save a copy as <span class="type">IT1924_YourName_FINAL.xlsx</span>
+    </div>
+  </div>
+
+  <h4 style="color:#1e3799;margin-top:20px;">✅ Hour 3 Checklist</h4>
+  <ul class="checklist">
+    <li>VLOOKUP formula added to Products sheet (VendorName column)</li>
+    <li>Formula copied down to all product rows</li>
+    <li>PivotTable created showing total quantity per vendor</li>
+    <li>One customer deleted (or marked Inactive)</li>
+    <li>Dashboard sheet created with 4 summary formulas</li>
+    <li>File saved with correct name</li>
+  </ul>
+</div>
+
+<!-- ==================== RUBRIC ==================== -->
+<div class="section">
+  <h3>📊 Grading Rubric (100 points)</h3>
+  <table class="rubric">
+    <tr>
+      <th>Criteria</th>
+      <th>Exemplary<br>(4)</th>
+      <th>Acceptable<br>(3)</th>
+      <th>Developing<br>(2)</th>
+      <th>Beginning<br>(1)</th>
+      <th>No Output<br>(0)</th>
+    </tr>
+    <tr>
+      <td>Task Completion<br>(× 15)</td>
+      <td>All 6 sheets created, all tasks completed</td>
+      <td>75% of tasks completed</td>
+      <td>50% of tasks completed</td>
+      <td>Less than 50% completed</td>
+      <td>Started but no progress</td>
+    </tr>
+    <tr>
+      <td>Concept Understanding<br>(× 10)</td>
+      <td>Clearly understands Insert, Update, Select, Delete, Join</td>
+      <td>Understands most concepts</td>
+      <td>Understands some concepts</td>
+      <td>Surface-level understanding only</td>
+      <td>No understanding shown</td>
+    </tr>
+    <tr>
+      <td>Data Accuracy<br>(× 5)</td>
+      <td>All data correct, no typos, formulas work</td>
+      <td>Minor errors in 1–2 places</td>
+      <td>Several data or formula errors</td>
+      <td>Many errors</td>
+      <td>No correct data</td>
+    </tr>
+    <tr>
+      <td>Excel Skills<br>(× 5)</td>
+      <td>Uses Table, Filter, VLOOKUP, PivotTable, Conditional Formatting correctly</td>
+      <td>Uses most features correctly</td>
+      <td>Uses basic features only</td>
+      <td>Features used incorrectly</td>
+      <td>No Excel features used</td>
+    </tr>
+  </table>
+  <p style="font-size:13px;margin-top:10px;"><strong>Total:</strong> (Task × 15) + (Concepts × 10) + (Accuracy × 5) + (Skills × 5) = <strong>100 points</strong></p>
+</div>
+
+<!-- ==================== REFERENCE ==================== -->
+<div class="section">
+  <h3>📖 Quick Reference: SQL vs Excel</h3>
+  <table>
+    <tr><th>SQL Command</th><th>What It Does</th><th>Excel How-To</th></tr>
+    <tr><td><code>INSERT INTO</code></td><td>Add new data</td><td>Type data into cells; press Ctrl+T to make a table</td></tr>
+    <tr><td><code>UPDATE</code></td><td>Change existing data</td><td>Click the cell and type the new value</td></tr>
+    <tr><td><code>UPDATE</code> (bulk)</td><td>Change many rows at once</td><td>Ctrl+H (Find & Replace)</td></tr>
+    <tr><td><code>SELECT WHERE</code></td><td>Find specific records</td><td>Click the filter arrow → choose your condition</td></tr>
+    <tr><td><code>JOIN</code></td><td>Connect two tables</td><td>=VLOOKUP(lookup_value, table, column, FALSE)</td></tr>
+    <tr><td><code>DELETE</code></td><td>Remove a record</td><td>Right-click row number → Delete (or mark as Inactive)</td></tr>
+    <tr><td><code>GROUP BY / SUM</code></td><td>Summarize data</td><td>Insert → PivotTable</td></tr>
+    <tr><td><code>COUNT(*)</code></td><td>Count records</td><td>=COUNTA(range) or =COUNTIF(range, condition)</td></tr>
+  </table>
+</div>
+
+<!-- ==================== TROUBLESHOOTING ==================== -->
+<div class="section">
+  <h3>🔧 Common Problems and Fixes</h3>
+  <table>
+    <tr><th>Problem</th><th>Fix</th></tr>
+    <tr>
+      <td>VLOOKUP shows <code>#N/A</code></td>
+      <td>The VendorID was not found. Check for extra spaces or typos. Make sure the VendorID in Products exactly matches the one in Vendors.</td>
+    </tr>
+    <tr>
+      <td>ProductID changes to a number (P000101 becomes 101)</td>
+      <td>Select the column, right-click → Format Cells → Text. Then retype the ProductID.</td>
+    </tr>
+    <tr>
+      <td>Filter shows nothing</td>
+      <td>Click the filter arrow again and choose "Clear Filter" or check "(Select All)".</td>
+    </tr>
+    <tr>
+      <td>PivotTable does not update after changing data</td>
+      <td>Right-click inside the PivotTable → Refresh.</td>
+    </tr>
+    <tr>
+      <td>Formula shows the formula text instead of the result</td>
+      <td>The cell might be formatted as Text. Change it to General (Home → Number Format → General), then double-click the cell and press Enter.</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ==================== SUBMISSION ==================== -->
+<div class="section">
+  <h3>📤 What to Submit</h3>
+  <ol>
+    <li><strong>Excel File:</strong> Submit <span class="type">INSY1034_YourName_PREFINAL-ACTIVITY2.xlsx</span></li>
+    <li><strong>Screenshots:</strong> Take a screenshot of each sheet (Customers, Vendors, Products, Reports, VendorSummary, Dashboard) and paste them into a Word document.</li>
+    <li><strong>Short Reflection:</strong> Answer these questions in 3–5 sentences each:
+      <ul>
+        <li>What was the hardest part of this activity?</li>
+        <li>Which SQL concept was easiest to do in Excel?</li>
+        <li>Why do companies use real databases instead of Excel for large amounts of data?</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="footer">
+  <p>INSY1034 — Pre final - Task Performance 2 | Data Manipulation in Microsoft Excel</p>
+</div>
+
+</body>
+</html>
