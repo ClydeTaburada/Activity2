@@ -1,0 +1,13 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Local data (do NOT push tracker files to GitHub)
+Attendance-Trackers/
+
+# IDE
+.vscode/
+*.env

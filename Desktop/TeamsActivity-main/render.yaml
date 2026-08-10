@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: tesda-attendance-api
+    runtime: python
+    rootDir: TESDA-Attendance-App
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+    disk:
+      name: attendance-trackers
+      mountPath: /app/Attendance-Trackers
+      sizeGB: 1
